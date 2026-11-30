@@ -1,0 +1,46 @@
+:root { --panel:#1d1840; --field:#120f2b; --line:#453b80; --text:#f4f2ff; --muted:#bdb6e3; --pink:#f472b6; --violet:#a78bfa; --cyan:#22d3ee; --yellow:#fde047; }
+* { box-sizing:border-box; }
+body { margin:0; min-height:100vh; color:var(--text); font:15px/1.6 system-ui, sans-serif; background-color:#0f0b24;
+  background-image:radial-gradient(circle at 10% 0%, rgba(236,72,153,.35), transparent 40%), radial-gradient(circle at 95% 10%, rgba(34,211,238,.28), transparent 40%), radial-gradient(circle at 50% 100%, rgba(124,58,237,.35), transparent 50%);
+  background-attachment:fixed; }
+main { max-width:1200px; margin:0 auto; padding:32px 16px; }
+header { text-align:center; margin-bottom:28px; }
+.badge { display:inline-block; padding:4px 14px; border-radius:99px; background:rgba(255,255,255,.08); border:1px solid var(--line); font-size:13px; }
+h1 { margin:8px 0 0; font-size:clamp(40px,7vw,64px); line-height:1.15; background:linear-gradient(90deg,var(--pink),var(--violet),var(--cyan)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+header p { margin:6px 0 14px; color:var(--muted); font-size:17px; }
+.chips { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; list-style:none; margin:0; padding:0; }
+.chips li { padding:5px 14px; border-radius:99px; font-size:13px; font-weight:600; color:#17102f; background:var(--pink); }
+.chips li:nth-child(2) { background:var(--yellow); }
+.chips li:nth-child(3) { background:var(--cyan); }
+.chips li:nth-child(4) { background:#86efac; }
+.grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:20px; }
+form, section { border:2px solid transparent; border-radius:18px; padding:18px; box-shadow:0 20px 50px rgba(0,0,0,.35);
+  background:linear-gradient(var(--panel),var(--panel)) padding-box, linear-gradient(135deg,var(--pink),var(--violet),var(--cyan)) border-box; }
+.row { display:flex; gap:12px; }
+label { flex:1; min-width:0; font-size:13px; font-weight:600; color:var(--muted); }
+select, textarea { display:block; width:100%; background:var(--field); color:var(--text); border:1px solid var(--line); border-radius:10px; padding:10px; }
+textarea { margin-top:12px; height:400px; resize:vertical; font:13px/1.5 ui-monospace, monospace; }
+textarea[aria-invalid="true"] { border-color:#fb7185; }
+.meta { display:flex; justify-content:space-between; align-items:center; margin:6px 0 12px; font-size:13px; color:var(--muted); }
+.meta h2 { margin:0; font-size:18px; color:var(--cyan); }
+.over { color:#fda4af; }
+.error { color:#ffe4e6; border:1px solid #fb7185; background:rgba(190,18,60,.3); border-radius:10px; padding:10px 12px; margin-bottom:12px; }
+button { background:linear-gradient(90deg,#db2777,#7c3aed,#2563eb); color:#fff; border:0; border-radius:10px; padding:12px 20px; font-weight:700; cursor:pointer; }
+form button[type="submit"] { flex:1; font-size:16px; }
+button:hover:not(:disabled) { filter:brightness(1.15); }
+button:disabled { opacity:.55; cursor:wait; }
+button.secondary { background:transparent; border:1px solid var(--pink); }
+button.link { background:none; color:var(--cyan); padding:0; font-weight:600; }
+:focus-visible { outline:2px solid var(--yellow); outline-offset:2px; }
+.status { color:var(--yellow); }
+.empty { text-align:center; color:var(--muted); padding:110px 0; }
+.empty span { font-size:56px; }
+.spinner { display:inline-block; width:14px; height:14px; margin-right:4px; border:3px solid var(--line); border-top-color:var(--pink); border-right-color:var(--cyan); border-radius:50%; animation:spin .8s linear infinite; }
+@keyframes spin { to { transform:rotate(360deg); } }
+.output { overflow-wrap:anywhere; }
+.output h2 { color:var(--violet); border-bottom:1px solid var(--line); padding-bottom:4px; font-size:19px; }
+.output h3 { color:var(--pink); }
+.output strong { color:var(--yellow); }
+.output pre { background:var(--field); border-left:4px solid var(--cyan); padding:12px; border-radius:10px; overflow-x:auto; }
+.output code { font:13px ui-monospace, monospace; color:#a5f3fc; }
+@media (max-width:800px) { .grid { grid-template-columns:1fr; } textarea { height:300px; } .empty { padding:30px 0; } }
